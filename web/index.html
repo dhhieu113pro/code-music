@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Đêm Đông · Rust Beat Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101116;color:#f8f8fa;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100% - 2rem,66rem);margin:clamp(2rem,6vw,6rem) auto}
+.eyebrow{color:#ffd5a5;font-size:.875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(3rem,9vw,7rem);line-height:1;letter-spacing:-.08em;margin:.25em 0 .16em}
+p{margin:.7rem 0;color:#c4c4d3}h2{margin:0;font-size:1.175rem}
+.panel{margin-top:2rem;border:1px solid #363744;border-radius:1rem;background:#191a22;overflow:hidden}
+.bar,.bottom{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding:1rem}
+.bar h2{margin-right:auto}button{border:1px solid #555664;border-radius:.55rem;background:#282936;color:inherit;font:inherit;font-weight:650;min-height:44px;padding:.4rem .85rem;cursor:pointer}
+button.primary{background:#ffd5a5;border-color:#ffd5a5;color:#211b17}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #fbb682;outline-offset:2px}
+textarea{display:block;width:100%;border:0;border-block:1px solid #363744;border-radius:0;min-height:17rem;resize:vertical;background:#111219;color:#faeee1;padding:1rem;font:1rem/1.65 ui-monospace,monospace;tab-size:2;outline-offset:-3px!important}
+.bottom{justify-content:space-between}#status{font-size:.9rem;margin:0;overflow-wrap:anywhere}.error{color:#ffb2b2!important}
+kbd,code{font:inherit;font-family:ui-monospace,monospace;color:#ffcf9e}footer{font-size:.9rem;margin-top:1rem;color:#c4c4d3}
+</style>
+</head>
+<body><main>
+<header><span class="eyebrow">Music by code · Rust + WebAssembly</span><h1>Đêm Đông</h1>
+<p>A four-bar winter beat. Change a note, hit Play, and hear the difference.</p></header>
+<section class="panel" aria-labelledby="heading">
+<div class="bar"><h2 id="heading"><label for="score">Score</label></h2><button id="play" class="primary" disabled>Play</button><button id="stop" disabled>Stop</button><button id="save" disabled>Export WAV</button></div>
+<textarea id="score" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="help"></textarea>
+<div class="bottom"><p id="status" role="status">Loading the Rust engine…</p><button id="reset">Reset score</button></div>
+</section>
+<p id="help">Try <code>C6</code> → <code>A5</code>, then press <strong>Update loop</strong> while playing. <code>.</code> is a rest, <code>|</code> separates bars, and <code>x</code> is a drum hit.</p>
+<footer>Rust makes the sound from scratch. Web Audio plays it on your device. No samples, server, or account.</footer>
+</main>
+<script>
+const WASM = "__INLINE_WASM__";
