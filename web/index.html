@@ -17,11 +17,46 @@ button.primary{background:#ffd5a5;border-color:#ffd5a5;color:#211b17}button:disa
 textarea{display:block;width:100%;border:0;border-block:1px solid #363744;border-radius:0;min-height:17rem;resize:vertical;background:#111219;color:#faeee1;padding:1rem;font:1rem/1.65 ui-monospace,monospace;tab-size:2;outline-offset:-3px!important}
 .bottom{justify-content:space-between}#status{font-size:.9rem;margin:0;overflow-wrap:anywhere}.error{color:#ffb2b2!important}
 kbd,code{font:inherit;font-family:ui-monospace,monospace;color:#ffcf9e}footer{font-size:.9rem;margin-top:1rem;color:#c4c4d3}
+.audio-panel{padding:clamp(1rem,3vw,1.5rem)}
+.audio-panel h2{margin-bottom:.75rem}
+.spectrum{display:block;width:100%;height:clamp(5rem,16vw,9rem);margin-bottom:.85rem;border-radius:.6rem;background:#111219}
+.drop-zone{position:relative;display:grid;place-items:center;gap:.3rem;padding:1.25rem .75rem;text-align:center;border:1px dashed #6d625c;border-radius:.6rem;cursor:pointer}
+.drop-zone:focus-within,.drop-zone:hover,.drop-zone.dragging{border-color:#ffd5a5;background:#2b2527}
+.drop-zone:focus-within{outline:2px solid #fbb682;outline-offset:2px}
+.drop-zone input{position:absolute;width:1px;height:1px;opacity:0}
+.drop-zone span{color:#c4c4d3;font-size:.875rem}
+.drop-zone strong,.drop-zone span{pointer-events:none}
+.track-controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1rem}
+.track-controls button{min-width:5rem}
+.track-controls input{min-width:6rem;flex:1;accent-color:#ffd5a5}
+.track-time{font-variant-numeric:tabular-nums;font-size:.85rem;color:#c4c4d3}
+.track-download{display:inline-flex;align-items:center;min-height:44px;border:1px solid #555664;border-radius:.55rem;padding:.4rem .85rem;color:inherit;font-weight:650;text-decoration:none}
+.track-download:hover{background:#282936}
+.track-download[hidden]{display:none}
+#track-status{margin:.65rem 0 0;font-size:.9rem;overflow-wrap:anywhere}
+#track-status:empty{display:none}
 </style>
 </head>
 <body><main>
 <header><span class="eyebrow">Music by code · Rust + WebAssembly</span><h1>Đêm Đông</h1>
-<p>A four-bar winter beat. Change a note, hit Play, and hear the difference.</p></header>
+<p>Play an audio file or make a beat by editing the score.</p></header>
+<section class="panel audio-panel" aria-labelledby="audio-heading">
+<h2 id="audio-heading">Audio player</h2>
+<canvas id="spectrum" class="spectrum" aria-hidden="true"></canvas>
+<label id="drop-zone" class="drop-zone">
+<input id="track-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg,.opus,.aiff,.aif,.wma,.webm" aria-label="Choose an audio file">
+<strong>Drop an audio file or browse</strong>
+<span>Files stay on your device</span>
+</label>
+<audio id="track-audio" preload="metadata"></audio>
+<div class="track-controls">
+<button id="track-play" class="primary" type="button" disabled>Play</button>
+<input id="track-seek" type="range" min="0" max="0" step="any" value="0" aria-label="Seek in audio" disabled>
+<span id="track-time" class="track-time">0:00 / 0:00</span>
+<a id="track-download" class="track-download" hidden>Download audio</a>
+</div>
+<p id="track-status" role="status"></p>
+</section>
 <section class="panel" aria-labelledby="heading">
 <div class="bar"><h2 id="heading"><label for="score">Score</label></h2><button id="play" class="primary" disabled>Play</button><button id="stop" disabled>Stop</button><button id="save" disabled>Export WAV</button></div>
 <textarea id="score" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="help"></textarea>

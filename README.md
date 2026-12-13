@@ -1,6 +1,6 @@
 # Đêm Đông · Rust Beat Lab
 
-Open the included **dist/index.html** in a desktop browser, or put it on any static host. No network requests or external samples are needed once the file is available. Tap Play; then change the first `C6` to `A5` and press **Update loop**. Export WAV saves the current score as 16-bit stereo PCM, 44.1 kHz. Edits are temporary until you copy the score elsewhere.
+Open the included **dist/index.html** in a desktop browser, or put it on any static host. No network requests or external samples are needed once the file is available. Drop a local audio file or browse to select one, then use Play, seek, or Download audio. The spectrum responds to both file playback and the generated beat. To try the score editor, tap its Play button, then change the first `C6` to `A5` and press **Update loop**. Export WAV saves the current score as 16-bit stereo PCM, 44.1 kHz. Edits are temporary until you copy the score elsewhere.
 
 - Rust (`src/lib.rs`) synthesizes percussion, bass, and bells and mixes PCM. This loop uses the original four-bar bass and bell score with new deterministic percussion noise and different mixing; it isn't the original Python render.
 - Plain JavaScript parses the score, hands events to WASM, and plays the returned samples through Web Audio. It renders a whole loop on Play/Update, not in an AudioWorklet. Update restarts at bar one.
